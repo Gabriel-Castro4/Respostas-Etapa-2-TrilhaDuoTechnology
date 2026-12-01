@@ -7,8 +7,10 @@ Neste projeto tivemos que criar 3 tabelas
 As chaves de ID são chaves primárias, que são identificadores das tabelas/colunas.
 
 Porém, para criarmos relações entre tabelas, precisamos que as chaves convirjam entre si.
-Por isso criamos chaves estrangeiras, que são chaves de tabelas que descendem de outra tabela, que são chamadas de tabelas "mãe" ou tabelas "filhas". E assim são criadas relações entre tabelas, uma tabela pode descender
-chaves primárias de várias outras tabelas. Mas para não ficar bagunçado, no momento da modelagem de dados, nós criamos a cardialidade que define quanto uma classe pode ou não e quanto vai descender da outra.
+Por isso criamos chaves estrangeiras, que são chaves de tabelas que descendem de outra tabela, que são chamadas de tabelas "mãe" ou tabelas "filhas". E assim são criadas relações entre tabelas. 
+
+Uma tabela pode descender chaves primárias de várias outras tabelas. Mas para não ficar bagunçado, no momento da modelagem de dados, nós criamos a cardialidade que define quanto uma classe pode
+ou não e quanto vai descender da outra.
 
 No nosso caso o Relacionamento é: 1:N: uma marca/categoria pode ter vários veículos; cada veículo tem uma marca e uma categoria.
 
