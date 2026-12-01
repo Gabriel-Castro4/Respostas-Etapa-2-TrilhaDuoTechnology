@@ -1,50 +1,17 @@
-# 🚗 Locadora de Veículos – Banco de Dados SQL
+Neste projeto tivemos que criar 3 tabelas 
 
-Projeto de banco de dados relacional para uma **locadora de veículos**, desenvolvido em **PostgreSQL**. O banco organiza **marcas**, **categorias** e **veículos**, aplicando **chaves primárias** e **chaves estrangeiras** para garantir integridade e permitir consultas com `JOIN`.
+-marcas, que possue as chves(id, nome)
+-categorias, que possue as chves(id, descricao)
+-veiculos, que possue as chves(id, modelo, ano, preco_diaria, id_marca, id_categoria)
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-blue)
-![SQL](https://img.shields.io/badge/SQL-DDL%20%7C%20DML%20%7C%20DQL-lightgrey)
+As chaves de ID são chaves primárias, que são identificadores das tabelas/colunas.
 
-## 📋 Índice
-- [Sobre o projeto](#-sobre-o-projeto)
-- [Modelo de dados](#-modelo-de-dados)
-- [Chave Primária](#-chave-primária)
-- [Chave Estrangeira](#-chave-estrangeira)
-- [Como os relacionamentos foram usados](#-como-os-relacionamentos-foram-usados)
-- [Estrutura do banco](#-estrutura-do-banco)
-- [Inserção de dados](#-inserção-de-dados)
-- [Consultas SQL](#-consultas-sql)
-- [Integridade referencial na prática](#-integridade-referencial-na-prática)
-- [Como executar](#-como-executar)
-- [Conclusão](#-conclusão)
+Porém, para criarmos relações entre tabelas, precisamos que as chaves convirjam entre si.
+Por isso criamos chaves estrangeiras, que são chaves de tabelas que descendem de outra tabela, que são chamadas de tabelas "mãe" ou tabelas "filhas". E assim são criadas relações entre tabelas, uma tabela pode descender
+chaves primárias de várias outras tabelas. Mas para não ficar bagunçado, no momento da modelagem de dados, nós criamos a cardialidade que define quanto uma classe pode ou não e quanto vai descender da outra.
 
----
+No nosso caso o Relacionamento é: 1:N: uma marca/categoria pode ter vários veículos; cada veículo tem uma marca e uma categoria.
 
-## 🚀 Sobre o projeto
-
-Este projeto implementa o banco de dados de uma locadora de veículos. Cada veículo pertence a **uma marca** (Toyota, Honda, Volkswagen…) e a **uma categoria** (Sedan, SUV, Hatchback). O objetivo é demonstrar, na prática:
-
-- Criação de tabelas com **chaves primárias** e **chaves estrangeiras**;
-- Inserção de dados respeitando os relacionamentos;
-- Consultas com `JOIN`, filtros, agregações e operações de atualização/exclusão;
-- Comportamento da **integridade referencial** ao tentar excluir registros pais.
-
----
-
-## 🗂️ Modelo de dados
-
-O banco é composto por **três tabelas**:
-
-| Tabela | Função |
-|---|---|
-| `marcas` | Armazena as fabricantes dos veículos |
-| `categorias` | Armazena os tipos de veículo |
-| `veiculos` | Armazena os carros, relacionando cada um a uma marca e a uma categoria |
-
-O relacionamento é **1:N** em dois pontos:
-
-- **`marcas` 1:N `veiculos`** — uma marca pode ter vários veículos; cada veículo tem uma única marca.
-- **`categorias` 1:N `veiculos`** — uma categoria pode ter vários veículos; cada veículo tem uma única categoria.
-
-```text
 marcas (1) ────< (N) veiculos (N) >──── (1) categorias
+
+No momento das consultas, fizemos essa convergência de dados e chaves utilizando comandos como O SELECT e o JOIN para relacionar tabelas e colunas e fazer uma filtagem de dados.
